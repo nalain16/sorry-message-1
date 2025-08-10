@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry ❤️</title>
+<style>
+    body {
+        background-color: #111;
+        color: #ffcccc;
+        font-family: 'Courier New', monospace;
+        padding: 20px;
+        text-align: center;
+    }
+    #output {
+        white-space: pre-wrap;
+        font-size: 1.1em;
+        text-align: left;
+        max-width: 500px;
+        margin: auto;
+    }
+    .heart {
+        color: red;
+        font-size: 1.5em;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+<h1>💌 A Message for You</h1>
+<div id="output"></div>
+
+<script>
+const sentences = [
+    "I never meant to hurt you, and I'm sorry for the sadness I caused.",
+    "Listen — you deserve kindness, attention and the very best of me.",
+    "Only you make my days brighter, even when I act like I don't notice.",
+    "Vulnerable or strong, you deserve someone who shows up the right way.",
+    "Every mistake I make teaches me that I must do better for you.",
+    "You mean more to me than a quick 'sorry' could ever explain.",
+    "One promise I can make right now is to learn and to try again.",
+    "Understand that my heart is with you — always trying, always yours."
+];
+
+const paragraph = sentences.join(" ");
+const acrostic = sentences.map(s => s.trim()[0].toUpperCase()).join("");
+const secret = "I LOVE YOU";
+const binary = secret.split("").map(c => c.charCodeAt(0).toString(2).padStart(8,"0")).join(" ");
+
+let output = document.getElementById("output");
+
+function typeText(text, speed=40) {
+    return new Promise(resolve => {
+        let i = 0;
+        let interval = setInterval(() => {
+            output.innerHTML += text[i];
+            i++;
+            if (i >= text.length) {
+                clearInterval(interval);
+                output.innerHTML += "\n";
+                resolve();
+            }
+        }, speed);
+    });
+}
+
+async function showMessage() {
+    await typeText("...a little message from me to you...\n", 50);
+    await typeText(paragraph + "\n\n", 30);
+    await typeText(`(If you read the first letters of each sentence: ${acrostic})\n\n`, 40);
+    await typeText("A little secret in binary:\n", 40);
+    await typeText(binary + "\n", 15);
+    await typeText("-> decoded: " + secret + "\n\n", 40);
+    await typeText("One more thing... ♥\n", 50);
+    await typeText("  **   **  \n ****** ****** \n***************\n ************* \n  ***********  \n    *******    \n      ***      \n       *       \n", 5);
+    await typeText("\nI'm truly sorry. If you can, give me one chance to make it right.\n", 40);
+}
+
+showMessage();
+</script>
+</body>
+</html>
